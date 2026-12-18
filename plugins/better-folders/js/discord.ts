@@ -62,21 +62,13 @@ export const gh = () => {
 	return GH
 }
 
-const hash = (s: string) => {
-	let h = 5381
-	for (let i = 0; i < s.length; i++) h = (h * 33 + s.charCodeAt(i)) % 2147483647
-	return 9000000000000 + h
-}
-
 export function worklet<T extends (...a: any[]) => any>(
-	code: string,
-	closure: Record<string, unknown>,
+	_code: string,
+	_closure: Record<string, unknown>,
 	js: T,
 ): T {
-	const f = js as any
-	f.__closure = closure
-	f.__workletHash = hash(code)
-	f.__initData = { code }
+	// Avoid hand-built Reanimated worklet metadata. Let the host's
+	// Reanimated/Babel integration compile and serialize worklets.
 	return js
 }
 
