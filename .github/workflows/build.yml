@@ -2,7 +2,7 @@ name: Build Valenced plugins
 
 on:
   push:
-    branches: [main]
+    branches: [main, browser-build-setup]
   workflow_dispatch:
 
 permissions:
