@@ -19,6 +19,8 @@ const bar = 'modules/guilds_bar/native'
 
 function patchRail() {
 	const store = S.SortedGuildStore
+	if (!store || (typeof store !== 'object' && typeof store !== 'function'))
+		return () => {}
 	const proto = Object.getPrototypeOf(store)
 	const cache = new WeakMap<object, any[]>()
 	return instead(proto, 'getFastListGuildFolders', (args: any[], orig: any) => {
