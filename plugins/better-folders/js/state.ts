@@ -62,6 +62,8 @@ let realExp = () => S.ExpandedGuildFolderStore.getExpandedFolders()
 
 export function hideOpen() {
 	const store = S.ExpandedGuildFolderStore
+	if (!store || (typeof store !== 'object' && typeof store !== 'function'))
+		return () => {}
 	const proto = Object.getPrototypeOf(store)
 	const real = proto.getExpandedFolders
 	realExp = () => real.call(store)
@@ -242,6 +244,9 @@ function onToggle(p: any) {
 }
 
 export function init() {
+	const expanded = S.ExpandedGuildFolderStore
+	const sorted = S.SortedGuildStore
+	if (!expanded || !sorted) return () => {}
 	lastGuild = S.SelectedGuildStore?.getGuildId?.()
 	const change = () => refresh()
 	S.ExpandedGuildFolderStore.addChangeListener(change)
